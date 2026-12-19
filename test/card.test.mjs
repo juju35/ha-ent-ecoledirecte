@@ -65,6 +65,8 @@ test("EcoleDirecte local dates are read as written; homework HTML becomes text",
   assert.equal(l.teacher_name, "M. A");
   assert.equal(l.changed, true);
   assert.equal(pc.isoOf("2026-11-17T08:00:00"), "2026-11-17T08:00:00");
+  assert.equal(pc.wallMs("2026-11-17T08:00:00", "Europe/Paris"), Date.parse("2026-11-17T07:00:00Z"), "Home Assistant's time zone, whatever the browser's");
+  assert.equal(pc.wallMs("2026-07-01T08:00", "Europe/Paris"), Date.parse("2026-07-01T06:00:00Z"), "summer time");
   assert.deepEqual(plain(pc.zoned("2026-11-17T07:00:00Z", "Europe/Paris")), { day: "2026-11-17", time: "08:00" });
   assert.equal(pc.zoneOf({ config: { time_zone: "Europe/Paris" }, locale: { time_zone: "local" } }), undefined, "the profile asks for the browser's time");
   assert.equal(pc.htmlText("<p>Read <b>p. 12</b>&nbsp;&amp; 13</p><ul><li>Ex 1</li><li>Ex 2</li></ul>"), "Read p. 12 & 13\n• Ex 1\n• Ex 2");

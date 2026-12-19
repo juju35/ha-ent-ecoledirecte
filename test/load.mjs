@@ -93,7 +93,7 @@ export const load = ({ now = NOW } = {}) => {
 // The script declares its names with const/class in the context's global lexical scope: read them back.
 const exportsOf = (sandbox) =>
   vm.runInContext(
-    `({ STRINGS, esc, pickLessons, variantOf, isoOf, TICKS, edList, lang, intlLocale, parseNum, gradeClass, levelClass, roleOf, resolve, findStudents, studentName, keyOf, addDays, dayLabel, lessonState, sceneSvg, zoned, zoneOf, normLesson, homeworkOf, htmlText, isLunchBreak,
+    `({ STRINGS, esc, wallMs, pickLessons, variantOf, isoOf, TICKS, edList, lang, intlLocale, parseNum, gradeClass, levelClass, roleOf, resolve, findStudents, studentName, keyOf, addDays, dayLabel, lessonState, sceneSvg, zoned, zoneOf, normLesson, homeworkOf, htmlText, isLunchBreak,
        EcoleDirecteCard: customElements.get("ecoledirecte-card"), EcoleDirecteMiniCard: customElements.get("ecoledirecte-mini-card"),
        EcoleDirecteCardEditor: customElements.get("ecoledirecte-card-editor"), EcoleDirecteMiniCardEditor: customElements.get("ecoledirecte-mini-card-editor"),
        EcoleDirectePanel: customElements.get("ecoledirecte-panel"), ecoledirecteBadgeCount, ecoledirectePanelOf, ecoledirectePanel_FOLD_CSS, window })`,

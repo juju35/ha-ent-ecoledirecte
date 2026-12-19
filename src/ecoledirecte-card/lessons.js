@@ -12,8 +12,8 @@ import { BANNER_STYLE, deskSvg, isNight } from "./illustrated-header.js";
 export let bannerUid = 0;
 
 export const lessonState = (l, nowMs) => {
-  const start = Date.parse(l.start_at);
-  const end = Date.parse(l.end_at);
+  const start = l.start_ms ?? Date.parse(l.start_at);
+  const end = l.end_ms ?? Date.parse(l.end_at);
   const running = !l.canceled && start <= nowMs && nowMs < end;
   return {
     canceled: l.canceled === true,
@@ -43,17 +43,40 @@ export const zoned = (iso, tz) => {
 // Home Assistant's time zone, or the browser's when the user's profile asks for local time.
 export const zoneOf = (hass) => (hass?.locale?.time_zone === "local" ? undefined : hass?.config?.time_zone || undefined);
 
+// The instant of a wall-clock date-time (`2026-11-17T08:00`) in time zone `tz` (the browser's when none): read as UTC,
+// then moved back by the zone's offset at that moment (looked up twice, which settles the daylight-saving changes).
+export const OFFSET_FMT = {};
+export const zoneOffset = (ms, tz) => {
+  const id = tz || "";
+  try {
+    OFFSET_FMT[id] ??= new Intl.DateTimeFormat("en-US", { timeZone: tz || undefined, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  } catch {
+    return -new Date(ms).getTimezoneOffset() * 60000;
+  }
+  const p = Object.fromEntries(OFFSET_FMT[id].formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - Math.floor(ms / 1000) * 1000;
+};
+export const wallMs = (iso, tz) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(String(iso || ""));
+  if (!m) return Date.parse(iso);
+  const utc = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+  const first = utc - zoneOffset(utc, tz);
+  return utc - zoneOffset(first, tz);
+};
+
 // A local date-time of EcoleDirecte (`2026-11-17T08:00:00` or `2026-11-17 08:00`) as an ISO string Safari parses.
 export const isoOf = (v) => (typeof v === "string" ? v.replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/, "$1T$2") : "");
 
 // A lesson of the `Emploi du temps` attribute (timetable sensors) as the cards draw it.
-export const normLesson = (l) => {
+export const normLesson = (l, tz) => {
   const start = isoOf(l.start || l.start_at);
   const end = isoOf(l.end || l.end_at);
   return {
     id: l.id,
     start_at: start,
     end_at: end,
+    start_ms: wallMs(start, tz),
+    end_ms: wallMs(end, tz),
     day: keyOf(start),
     start_time: l.start_time || timeOf(start),
     end_time: l.end_time || timeOf(end),
@@ -70,14 +93,14 @@ export const normLesson = (l) => {
 // A gap of 30 min or more around noon between two lessons (one ending by 14:00, the next starting from 11:00).
 export const isLunchBreak = (prev, l) => {
   if (!prev?.end_time || !l?.start_time) return false;
-  const gap = Date.parse(l.start_at) - Date.parse(prev.end_at);
+  const gap = (l.start_ms ?? Date.parse(l.start_at)) - (prev.end_ms ?? Date.parse(prev.end_at));
   return gap >= 30 * 60000 && prev.end_time <= "14:00" && l.start_time >= "11:00";
 };
 
 export const lessonsOf = (hass, st) =>
   edList(hass, st, "Emploi du temps")
     .filter((l) => l && typeof l === "object" && !l.stored_in_store)
-    .map(normLesson)
+    .map((l) => normLesson(l, zoneOf(hass)))
     .sort((a, b) => String(a.start_at).localeCompare(String(b.start_at)));
 
 // Named HTML entities a French homework text uses; numeric ones are decoded whatever they are.
@@ -526,14 +549,14 @@ export class EcoleDirecteBase extends HTMLElement {
   // The day the timetable opens on: today while a lesson is still to come or going on, else the next school day.
   _autoDay(days) {
     const t0 = now();
-    return days.todays.some((l) => !l.canceled && Date.parse(l.end_at) > t0) ? "today" : "next";
+    return days.todays.some((l) => !l.canceled && l.end_ms > t0) ? "today" : "next";
   }
 
   // The lesson going on or the next one (not canceled), today or else on the next school day, with the changes of
   // that day still to come.
   _nextLesson(s, days) {
     const t0 = now();
-    const upcoming = (ls) => ls.filter((l) => Date.parse(l.end_at) > t0);
+    const upcoming = (ls) => ls.filter((l) => l.end_ms > t0);
     let day = "today";
     let rest = upcoming(days.todays);
     if (!rest.some((l) => !l.canceled)) {
@@ -640,7 +663,7 @@ export class EcoleDirecteBase extends HTMLElement {
 
   _iconState(days) {
     const t0 = now();
-    const ls = [...days.todays.filter((l) => Date.parse(l.end_at) > t0), ...days.next];
+    const ls = [...days.todays.filter((l) => l.end_ms > t0), ...days.next];
     return ls.some((l) => l.canceled) ? "crit" : ls.some((l) => l.changed) ? "warn" : "";
   }
 
