@@ -1,0 +1,8 @@
+{
+  "name": "EcoleDirecte Card",
+  "render_readme": true,
+  "content_in_root": false,
+  "filename": "ecoledirecte-card.js",
+  "homeassistant": "2024.8.0",
+  "country": ["FR"]
+}
