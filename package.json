@@ -12,8 +12,8 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "acorn": "^8.19.0",
+    "acorn": "^8.19.2",
     "css-tree": "^3.2.1",
-    "playwright": "^1.65.1"
+    "playwright": "^1.66.0"
   }
 }
