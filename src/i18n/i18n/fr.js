@@ -97,4 +97,6 @@ export default {
   level_2: "Partiellement atteint",
   level_3: "Atteint",
   level_4: "Dépassé",
+  not_counted: "Non significative",
+  loading: "Chargement…",
 };

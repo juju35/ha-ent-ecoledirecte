@@ -84,7 +84,7 @@ test("a list kept in the integration's Store is fetched once over the websocket"
     { callWS: async (msg) => (calls.push(msg), { data: full }) },
   );
   const card = render(pc.EcoleDirecteCard, { device: "Alex Moreau", default_tab: "homework" }, hass);
-  assert.match(html(card), /No homework/, "nothing until it arrives");
+  assert.match(html(card), /Loading…/, "said until it arrives");
   await new Promise((r) => setTimeout(r, 5));
   card.connectedCallback();
   card.disconnectedCallback();
@@ -189,7 +189,7 @@ test("a homework is ticked off through the integration, shown at once", async ()
   click(card, { action: "homework", entity: "sensor.ed_alex_moreau_devoirs", index: "0" });
   const id = html(card).match(/data-action="tick" data-student="4321" data-id="(\d+)"/)[1];
   await card._tick("4321", id, true);
-  assert.deepEqual(plain(calls), [["ecole_directe", "devoir_effectue", { eleve_id: "4321", devoir_id: id, effectue: true }]]);
+  assert.deepEqual(plain(calls), [["ecole_directe", "devoir_effectue", { eleve_id: 4321, devoir_id: Number(id), effectue: true }]], "ids sent as numbers, as EcoleDirecte gives them");
   assert.match(html(card), /Mark as to do/);
   assert.match(html(card), /2 to do/);
   pc.TICKS.clear();
@@ -239,6 +239,11 @@ test("grades: overall average, latest grades out of their scale, averages with t
   assert.match(fr, /13,21<small>\/20/);
   const sam = html(render(pc.EcoleDirecteCard, { device: "Sam Moreau", default_tab: "grades" }));
   assert.match(sam, /15<small>\/20/);
+  // A grade the school does not count: greyed, said so.
+  const id = "sensor.ed_alex_moreau_notes";
+  const notes = states[id].attributes.notes.map((g, i) => (i === 0 ? { ...g, non_significatif: true } : g));
+  const ns = html(render(pc.EcoleDirecteCard, { device: "Alex Moreau", default_tab: "grades" }, makeHass({ [id]: { ...states[id], attributes: { notes } } })));
+  assert.match(ns, /class="row clickable ignored"[\s\S]*?<small>Not counted<\/small><span class="grade idle">16\.5/);
 });
 
 test("school life: counters, messages and wallets, folding sections folded back by a click elsewhere", () => {

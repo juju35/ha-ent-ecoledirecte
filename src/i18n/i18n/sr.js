@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Прикажи урађене задатке",
   show_class_average: "Прикажи просеке одељења",
   show_coefficient: "Прикажи коефицијенте",
-  show_periods: "Прикажи дугмад за период",
+  show_periods: "Прикажи просеке по периодима",
   tabs: "Картице",
   default_tab: "Подразумевана картица",
   max_grades: "Број приказаних оцена",
@@ -97,4 +97,6 @@ export default {
   level_2: "Делимично достигнуто",
   level_3: "Достигнуто",
   level_4: "Премашено",
+  not_counted: "Не рачуна се",
+  loading: "Учитавање…",
 };

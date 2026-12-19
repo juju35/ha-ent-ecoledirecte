@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Erledigte Aufgaben anzeigen",
   show_class_average: "Klassendurchschnitte anzeigen",
   show_coefficient: "Koeffizienten anzeigen",
-  show_periods: "Zeitraum-Schaltflächen anzeigen",
+  show_periods: "Durchschnitte je Zeitraum anzeigen",
   tabs: "Registerkarten",
   default_tab: "Standard-Registerkarte",
   max_grades: "Angezeigte neueste Noten",
@@ -97,4 +97,6 @@ export default {
   level_2: "Teilweise erreicht",
   level_3: "Erreicht",
   level_4: "Übertroffen",
+  not_counted: "Nicht gewertet",
+  loading: "Wird geladen…",
 };

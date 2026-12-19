@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Mostra i compiti fatti",
   show_class_average: "Mostra le medie della classe",
   show_coefficient: "Mostra i coefficienti",
-  show_periods: "Mostra i pulsanti del periodo",
+  show_periods: "Mostra le medie per periodo",
   tabs: "Schede",
   default_tab: "Scheda predefinita",
   max_grades: "Ultimi voti mostrati",
@@ -97,4 +97,6 @@ export default {
   level_2: "Parzialmente raggiunto",
   level_3: "Raggiunto",
   level_4: "Superato",
+  not_counted: "Non conteggiato",
+  loading: "Caricamento…",
 };

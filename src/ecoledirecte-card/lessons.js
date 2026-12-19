@@ -494,8 +494,10 @@ export class EcoleDirecteBase extends HTMLElement {
     if (!student || !id) return;
     TICKS.set(String(id), done);
     this._update();
+    // The integration's own card sends the ids as EcoleDirecte gives them (numbers); a data attribute reads them as text.
+    const num = (v) => (/^\d+$/.test(String(v)) ? Number(v) : v);
     try {
-      await this._hass.callService("ecole_directe", "devoir_effectue", { eleve_id: student, devoir_id: id, effectue: done });
+      await this._hass.callService("ecole_directe", "devoir_effectue", { eleve_id: num(student), devoir_id: num(id), effectue: done });
     } catch (_err) {
       TICKS.delete(String(id));
       this._update();

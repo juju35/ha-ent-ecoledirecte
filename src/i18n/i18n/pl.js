@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Pokaż zrobione prace",
   show_class_average: "Pokaż średnie klasy",
   show_coefficient: "Pokaż współczynniki",
-  show_periods: "Pokaż przyciski okresów",
+  show_periods: "Pokaż średnie za okresy",
   tabs: "Karty",
   default_tab: "Domyślna karta",
   max_grades: "Liczba ostatnich ocen",
@@ -97,4 +97,6 @@ export default {
   level_2: "Częściowo osiągnięty",
   level_3: "Osiągnięty",
   level_4: "Przekroczony",
+  not_counted: "Nie liczy się",
+  loading: "Wczytywanie…",
 };

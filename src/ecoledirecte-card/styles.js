@@ -170,6 +170,7 @@ export const FULL_STYLE = `
   .row .t2 { font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row .end { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; white-space: nowrap; }
   .row .end small { font-size: 11px; color: var(--secondary-text-color); }
+  .row.ignored .main { opacity: .6; }
   .row .chip { max-width: none; }
   .row .sdot { width: 8px; height: 8px; border-radius: 50%; background: var(--sc, var(--pc-accent)); flex: none; }
   .grade { font-size: 14px; font-weight: 600; padding: 1px 8px; border-radius: 10px; font-variant-numeric: tabular-nums;

@@ -30,3 +30,11 @@ export const edList = (hass, st, attr) => {
   }
   return hit?.data || [];
 };
+
+// Whether the list of attribute `attr` of state `st` is in the Store and not fetched yet (edList asks for it).
+export const edLoading = (st, attr) => {
+  const key = storedKey(st?.attributes?.[attr]);
+  if (!key) return false;
+  const hit = _stored.get(key);
+  return !hit || (hit.loading && !hit.data.length);
+};

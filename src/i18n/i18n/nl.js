@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Gedaan huiswerk tonen",
   show_class_average: "Klasgemiddelden tonen",
   show_coefficient: "Coëfficiënten tonen",
-  show_periods: "Periodeknoppen tonen",
+  show_periods: "Gemiddelden per periode tonen",
   tabs: "Tabbladen",
   default_tab: "Standaardtabblad",
   max_grades: "Getoonde laatste cijfers",
@@ -97,4 +97,6 @@ export default {
   level_2: "Deels bereikt",
   level_3: "Bereikt",
   level_4: "Overtroffen",
+  not_counted: "Telt niet mee",
+  loading: "Laden…",
 };

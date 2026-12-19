@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Afișează temele făcute",
   show_class_average: "Afișează mediile clasei",
   show_coefficient: "Afișează coeficienții",
-  show_periods: "Afișează butoanele de perioadă",
+  show_periods: "Afișează mediile pe perioade",
   tabs: "File",
   default_tab: "Fila implicită",
   max_grades: "Ultimele note afișate",
@@ -97,4 +97,6 @@ export default {
   level_2: "Parțial atins",
   level_3: "Atins",
   level_4: "Depășit",
+  not_counted: "Nu se ia în calcul",
+  loading: "Se încarcă…",
 };

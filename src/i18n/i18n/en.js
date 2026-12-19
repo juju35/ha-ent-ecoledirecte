@@ -97,4 +97,6 @@ export default {
   level_2: "Partly reached",
   level_3: "Reached",
   level_4: "Exceeded",
+  not_counted: "Not counted",
+  loading: "Loading…",
 };

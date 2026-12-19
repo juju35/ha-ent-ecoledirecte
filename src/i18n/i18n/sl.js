@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Prikaži narejene naloge",
   show_class_average: "Prikaži povprečja razreda",
   show_coefficient: "Prikaži koeficiente",
-  show_periods: "Prikaži gumbe za obdobje",
+  show_periods: "Prikaži povprečja po obdobjih",
   tabs: "Zavihki",
   default_tab: "Privzeti zavihek",
   max_grades: "Prikazane zadnje ocene",
@@ -97,4 +97,6 @@ export default {
   level_2: "Delno doseženo",
   level_3: "Doseženo",
   level_4: "Preseženo",
+  not_counted: "Se ne upošteva",
+  loading: "Nalaganje…",
 };

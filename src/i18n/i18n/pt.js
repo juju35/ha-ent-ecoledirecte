@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Mostrar os trabalhos feitos",
   show_class_average: "Mostrar as médias da turma",
   show_coefficient: "Mostrar os coeficientes",
-  show_periods: "Mostrar os botões de período",
+  show_periods: "Mostrar as médias por período",
   tabs: "Separadores",
   default_tab: "Separador predefinido",
   max_grades: "Últimas notas mostradas",
@@ -97,4 +97,6 @@ export default {
   level_2: "Parcialmente atingido",
   level_3: "Atingido",
   level_4: "Superado",
+  not_counted: "Não conta",
+  loading: "A carregar…",
 };

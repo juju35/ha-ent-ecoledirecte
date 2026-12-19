@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Показване на готовите домашни",
   show_class_average: "Показване на средния успех на класа",
   show_coefficient: "Показване на коефициентите",
-  show_periods: "Показване на бутоните за период",
+  show_periods: "Показване на средните по срокове",
   tabs: "Раздели",
   default_tab: "Раздел по подразбиране",
   max_grades: "Показани последни оценки",
@@ -97,4 +97,6 @@ export default {
   level_2: "Частично постигнато",
   level_3: "Постигнато",
   level_4: "Надминато",
+  not_counted: "Не се зачита",
+  loading: "Зареждане…",
 };

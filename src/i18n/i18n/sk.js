@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Zobraziť hotové úlohy",
   show_class_average: "Zobraziť priemery triedy",
   show_coefficient: "Zobraziť koeficienty",
-  show_periods: "Zobraziť tlačidlá období",
+  show_periods: "Zobraziť priemery za obdobia",
   tabs: "Karty",
   default_tab: "Predvolená karta",
   max_grades: "Zobrazené posledné známky",
@@ -97,4 +97,6 @@ export default {
   level_2: "Čiastočne dosiahnuté",
   level_3: "Dosiahnuté",
   level_4: "Prekročené",
+  not_counted: "Nezapočítava sa",
+  loading: "Načítava sa…",
 };

@@ -54,7 +54,7 @@ The cards read these sensors, found by their `translation_key`: `child` (the stu
 
 ## Prerequisites
 
-Home Assistant 2024.8 or later, with the [EcoleDirecte integration](https://github.com/hacf-fr/hass-ecoledirecte) configured (parent or student account).
+Home Assistant 2024.8 or later, with the [EcoleDirecte integration](https://github.com/hacf-fr/hass-ecoledirecte) **1.2.7 or later** configured (parent or student account).
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation

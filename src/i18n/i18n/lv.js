@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Rādīt izpildītos mājasdarbus",
   show_class_average: "Rādīt klases vidējās",
   show_coefficient: "Rādīt koeficientus",
-  show_periods: "Rādīt perioda pogas",
+  show_periods: "Rādīt vidējos pa periodiem",
   tabs: "Cilnes",
   default_tab: "Noklusējuma cilne",
   max_grades: "Rādītās jaunākās atzīmes",
@@ -97,4 +97,6 @@ export default {
   level_2: "Daļēji sasniegts",
   level_3: "Sasniegts",
   level_4: "Pārsniegts",
+  not_counted: "Netiek ieskaitīts",
+  loading: "Ielādē…",
 };

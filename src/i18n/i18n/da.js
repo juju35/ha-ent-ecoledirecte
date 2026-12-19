@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Vis lavede lektier",
   show_class_average: "Vis klassens gennemsnit",
   show_coefficient: "Vis koefficienter",
-  show_periods: "Vis periodeknapperne",
+  show_periods: "Vis gennemsnit pr. periode",
   tabs: "Faner",
   default_tab: "Standardfane",
   max_grades: "Viste seneste karakterer",
@@ -97,4 +97,6 @@ export default {
   level_2: "Delvist nået",
   level_3: "Nået",
   level_4: "Overgået",
+  not_counted: "Tæller ikke",
+  loading: "Indlæser…",
 };

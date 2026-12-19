@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Показувати виконані завдання",
   show_class_average: "Показувати середні бали класу",
   show_coefficient: "Показувати коефіцієнти",
-  show_periods: "Показувати кнопки періодів",
+  show_periods: "Показувати середні за періодами",
   tabs: "Вкладки",
   default_tab: "Вкладка за замовчуванням",
   max_grades: "Показувані останні оцінки",
@@ -97,4 +97,6 @@ export default {
   level_2: "Частково досягнуто",
   level_3: "Досягнуто",
   level_4: "Перевищено",
+  not_counted: "Не враховується",
+  loading: "Завантаження…",
 };

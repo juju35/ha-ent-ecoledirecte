@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Εμφάνιση ολοκληρωμένων εργασιών",
   show_class_average: "Εμφάνιση μέσων όρων τάξης",
   show_coefficient: "Εμφάνιση συντελεστών",
-  show_periods: "Εμφάνιση κουμπιών περιόδου",
+  show_periods: "Εμφάνιση μέσων όρων ανά περίοδο",
   tabs: "Καρτέλες",
   default_tab: "Προεπιλεγμένη καρτέλα",
   max_grades: "Εμφανιζόμενοι τελευταίοι βαθμοί",
@@ -97,4 +97,6 @@ export default {
   level_2: "Μερικώς επιτεύχθηκε",
   level_3: "Επιτεύχθηκε",
   level_4: "Ξεπεράστηκε",
+  not_counted: "Δεν προσμετράται",
+  loading: "Φόρτωση…",
 };

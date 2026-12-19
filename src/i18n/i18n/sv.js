@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Visa klara läxor",
   show_class_average: "Visa klassens medelvärden",
   show_coefficient: "Visa koefficienter",
-  show_periods: "Visa periodknapparna",
+  show_periods: "Visa medelvärden per period",
   tabs: "Flikar",
   default_tab: "Standardflik",
   max_grades: "Visade senaste betyg",
@@ -97,4 +97,6 @@ export default {
   level_2: "Delvis uppnått",
   level_3: "Uppnått",
   level_4: "Överträffat",
+  not_counted: "Räknas inte",
+  loading: "Läser in…",
 };

@@ -7,7 +7,7 @@ import { colorOf, fmtNum, fmtMoney, gradeClass, parseNum, svgIcon } from "./numb
 import { BASE_STYLE, DIALOG_STYLE, FULL_STYLE } from "./styles.js";
 import { SCENE_STYLE } from "./picture.js";
 import { EcoleDirecteBase, isoOf } from "./lessons.js";
-import { edList } from "./store.js";
+import { edList, edLoading } from "./store.js";
 
 export class EcoleDirecteCard extends EcoleDirecteBase {
   static getConfigElement() {
@@ -90,10 +90,12 @@ export class EcoleDirecteCard extends EcoleDirecteBase {
     const lessons = day === "today" ? days.todays : days.next;
     const entity = day === "today" ? days.lessons_today : days.lessons_next_day;
     const tr = (k) => this._t(k);
-    const real = lessons.filter((l) => !l.canceled);
-    const hours = real.length ? `${real[0].start_time || timeOf(real[0].start_at)} – ${real.at(-1).end_time || timeOf(real.at(-1).end_at)}` : "";
     const btn = (key, label) =>
       `<button class="btn" data-action="day" data-day="${key}" aria-pressed="${day === key}">${esc(label)}</button>`;
+    if (!lessons.length && edLoading(this._s(entity), "Emploi du temps"))
+      return `<div class="daybar">${btn("today", tr("today"))}${btn("next", dayLabel(tr, locale, days.nextKey))}</div><div class="empty">${esc(this._t("loading"))}</div>`;
+    const real = lessons.filter((l) => !l.canceled);
+    const hours = real.length ? `${real[0].start_time || timeOf(real[0].start_at)} – ${real.at(-1).end_time || timeOf(real.at(-1).end_at)}` : "";
     return `<div class="daybar">${btn("today", tr("today"))}${btn("next", dayLabel(tr, locale, days.nextKey))}${hours ? `<span class="hours">${esc(hours)}</span>` : ""}</div>
       ${this._lessonList(lessons, entity)}`;
   }
@@ -102,6 +104,7 @@ export class EcoleDirecteCard extends EcoleDirecteBase {
     const entity = days.homework;
     if (!entity) return `<div class="empty">${esc(this._t("no_homework"))}</div>`;
     const all = this._homework(s, days);
+    if (!all.length && edLoading(this._s(entity), "Devoirs")) return `<div class="empty">${esc(this._t("loading"))}</div>`;
     const shown = all.map((h, i) => [h, i]).filter(([h]) => this._config.show_done_homework !== false || !h.done);
     const todo = all.filter((h) => !h.done).length;
     const locale = this._locale();
@@ -164,13 +167,13 @@ export class EcoleDirecteCard extends EcoleDirecteBase {
               const t2 = [g.date ? shortDay(g.date, locale) : "", coef !== null && coef !== 1 ? this._t("coef", { v: fmtNum(coef, locale) }) : "", g.title].filter(Boolean).join(" · ");
               return `<div class="row clickable${g.ignored ? " ignored" : ""}" role="button" tabindex="0" data-entity="${esc(e.grades)}" style="--sc:${colorOf(this._subjectColor(g.subject, days))}">
                   <div class="main"><div class="t1"><span class="sdot"></span><span>${esc(g.subject || "—")}</span></div>${t2 ? `<div class="t2">${esc(t2)}</div>` : ""}</div>
-                  <div class="end"><span class="grade ${gradeClass(v, out)}">${esc(fmtNum(v, locale))}<small>/${esc(fmtNum(out, locale))}</small></span>${
+                  <div class="end">${g.ignored ? `<small>${esc(this._t("not_counted"))}</small>` : ""}<span class="grade ${g.ignored ? "idle" : gradeClass(v, out)}">${esc(fmtNum(v, locale))}<small>/${esc(fmtNum(out, locale))}</small></span>${
                     c.show_class_average !== false && cl !== null ? `<small>${esc(this._t("class_avg", { v: fmtNum(cl, locale) }))}</small>` : ""
                   }</div>
                 </div>`;
             })
             .join("")}</div>`
-        : `<div class="empty">${esc(this._t("no_grades"))}</div>`;
+        : `<div class="empty">${esc(this._t(edLoading(this._s(e.grades), "notes") ? "loading" : "no_grades"))}</div>`;
       parts.push(this._section("grades", "star", this._t("latest_grades"), rows));
     }
     if (brief) return parts.join("");

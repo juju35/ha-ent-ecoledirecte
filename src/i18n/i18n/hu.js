@@ -70,7 +70,7 @@ export default {
   show_done_homework: "Kész feladatok megjelenítése",
   show_class_average: "Osztályátlagok megjelenítése",
   show_coefficient: "Súlyok megjelenítése",
-  show_periods: "Időszakgombok megjelenítése",
+  show_periods: "Időszakonkénti átlagok megjelenítése",
   tabs: "Lapok",
   default_tab: "Alapértelmezett lap",
   max_grades: "Megjelenített jegyek",
@@ -97,4 +97,6 @@ export default {
   level_2: "Részben teljesült",
   level_3: "Teljesült",
   level_4: "Túlteljesült",
+  not_counted: "Nem számít bele",
+  loading: "Betöltés…",
 };
