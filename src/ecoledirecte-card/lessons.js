@@ -1,3 +1,4 @@
+import { schoolNotice } from "./school.js";
 // ── Lessons ──
 // The lessons, homework, grades and messages of the EcoleDirecte sensors as the cards draw them, and the base of the cards.
 import { esc, intlLocale, t, valid } from "./core.js";
@@ -233,8 +234,13 @@ export class EcoleDirecteBase extends HTMLElement {
     };
   }
 
+  _schoolNotice() {
+    schoolNotice(this);
+  }
+
   set hass(hass) {
     this._hass = hass;
+    this._schoolNotice();
     const deps = this._deps();
     const prev = this._lastDeps;
     if (deps && prev && deps.length === prev.length && deps.every((d, i) => d === prev[i])) return;
@@ -353,6 +359,7 @@ export class EcoleDirecteBase extends HTMLElement {
     const kept = this._popup || this._byPointer ? null : this._focusedSpot();
     this._html = html;
     this.shadowRoot.innerHTML = html;
+    this._schoolNotice();
     this._fitPill();
     if (kept) this._restoreFocus(kept);
     if (this._popup) this.shadowRoot.querySelector('.modal [data-action="popup_close"]')?.focus?.({ preventScroll: true });
