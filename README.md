@@ -43,7 +43,18 @@ The cards work on top of the [EcoleDirecte integration](https://github.com/hacf-
 
 ## School closures in France
 
-The banner reads `calendar.vacances_scolaires` and `calendar.france` independently. An available calendar with no event takes precedence over open data. Use dedicated all-day calendars for closures only. School bridges are read from the school calendar.
+While school is closed, the illustrated header of the cards and of the panel goes on holiday: a suitcase and a picture of the season, with the name of the closure in the subtitle. What is still waiting stays in the picture. With `illustration: false`, the name alone is shown.
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-christmas.png" alt="Christmas holidays" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-christmas-dark.png" alt="Christmas holidays dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-winter.png" alt="winter holidays" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-winter-dark.png" alt="winter holidays dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-spring.png" alt="spring holidays" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-spring-dark.png" alt="spring holidays dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-summer.png" alt="summer holidays" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-summer-dark.png" alt="summer holidays dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-autumn.png" alt="autumn holidays" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-autumn-dark.png" alt="autumn holidays dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-public-holiday.png" alt="public holiday" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/screenshots/mini-card-public-holiday-dark.png" alt="public holiday dark" width="380"> |
+
+The header reads `calendar.vacances_scolaires` and `calendar.france` independently. An available calendar with no event takes precedence over open data. Use dedicated all-day calendars for closures only. School bridges are read from the school calendar.
 
 Override the entity IDs with `school_calendar` and `holiday_calendar`. For panels, set the corresponding HA text helpers `input_text.school_calendar` and `input_text.holiday_calendar`. Card configuration takes precedence over helpers.
 
@@ -169,7 +180,7 @@ language: fr
 | `illustration` | both | `true` | Illustrated header (desk scene following the homework, grades and messages, with the status on the wall); `false` shows the classic header with the status chip |
 | `illustration_theme` | both | `auto` | Day or night version of the illustration: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `show_title` | both | `true` | Show the title in the header (e.g. `false` under a section heading of your own) |
-| `show_subtitle` | both | `true` | Show the class and the school under the title |
+| `show_subtitle` | both | `true` | Show the class and the school under the title (the name of a school closure is always shown) |
 | `show_picture` | both | `true` | Show the animated picture of the school |
 | `show_room` | both | `true` | Show the rooms of the lessons |
 | `show_teacher` | both | `true` | Show the teachers of the lessons |
