@@ -1,7 +1,7 @@
 // Rendering of the full and mini cards from the mock EcoleDirecte states (clock frozen on Tuesday 17 November 2026, 10:20).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { canceled, config, devices, entities, homeworkDone, homeworkToDo, quiet, states } from "../scripts/mock-states.mjs";
+import { canceled, closed, config, devices, entities, homeworkDone, homeworkToDo, quiet, states } from "../scripts/mock-states.mjs";
 import { load } from "./load.mjs";
 
 const pc = load();
@@ -565,4 +565,17 @@ test("charter: no filled button, the pressed one outlined in the accent colour, 
   for (const sel of [".tile", ".overall"]) assert.match(rule(sel), /border-radius: 10px/, sel);
   // The folded panel bar: its active tab pill is outlined, not filled.
   assert.doesNotMatch(pc.ecoledirectePanel_FOLD_CSS.match(/\.pf-pill\[aria-selected="true"\] \{([^}]*)\}/)[1], /background/);
+});
+
+test("a school closure is drawn in the header: the season's picture, its name in the subtitle, no bar above", () => {
+  for (const Card of [pc.EcoleDirecteCard, pc.EcoleDirecteMiniCard]) {
+    let out = html(render(Card, ALEX, makeHass(closed("Christmas holidays"))));
+    assert.match(out, /<div class="sub closed" title="[^"]*Christmas holidays">[\s\S]*?<span> ?Christmas holidays<\/span><\/div>/);
+    assert.match(out, /var\(--cl-snow/, "the snow of the Christmas picture");
+    assert.doesNotMatch(out, /url\(#pc-bag/, "no schoolbag");
+    assert.match(out, /class="chip/, "the status pill stays");
+    out = html(render(Card, { ...ALEX, illustration: false }, makeHass(closed("Christmas holidays"))));
+    assert.match(out, /class="sub closed"/, "named without the picture too");
+    assert.doesNotMatch(html(render(Card, ALEX, makeHass({}))), /sub closed/);
+  }
 });
