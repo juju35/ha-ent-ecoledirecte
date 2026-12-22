@@ -1,6 +1,7 @@
 // ── End of the folded top bar ──
 import { PANEL_STYLE, PANEL_TABS, STUDENT_KEY } from "./sidebar-panel.js";
 import { ecoledirectePanelFold } from "./core.js";
+import { ECOLEDIRECTE_PHONE_CSS, ecoledirectePanelPhoneWatch } from "./phone.js";
 import { ecoledirecteBadge } from "./sidebar-badge.js";
 
 // Contrast (ha-* charter: soft-shadowed cards): the cards stand out from the page and their rows from the cards, in a
@@ -104,6 +105,7 @@ export class EcoleDirectePanel extends EcoleDirecteCard {
     }
     this._dirty = false;
     this.toggleAttribute?.("dark", !!this._hass.themes?.darkMode);
+    this._phone?.();
     let html = this._render();
     const popup = this._popup ? this._popupHtml() : "";
     if (this._popup && !popup) this._popup = null;
@@ -299,7 +301,7 @@ export class EcoleDirectePanel extends EcoleDirecteCard {
 
   _render() {
     const ctx = this._context();
-    if (ctx.error) return `<style>${BASE_STYLE}${SCENE_STYLE}${BANNER_STYLE}${PANEL_STYLE}</style><div class="page">${this._bar({}, [])}<main>${ctx.error}</main></div>`;
+    if (ctx.error) return `<style>${BASE_STYLE}${SCENE_STYLE}${BANNER_STYLE}${PANEL_STYLE}${ECOLEDIRECTE_PHONE_CSS}</style><div class="page">${this._bar({}, [])}<main>${ctx.error}</main></div>`;
     const { students, s, days } = ctx;
     const tab = PANEL_TABS.includes(this._tab) ? this._tab : PANEL_TABS.includes(this._config.default_tab) ? this._config.default_tab : "today";
     const body = {
@@ -309,7 +311,7 @@ export class EcoleDirectePanel extends EcoleDirecteCard {
       grades: () => this._pane("", "", this._grades(s, { days }), { cls: "cols" }),
       school_life: () => this._pane("", "", this._schoolLife(s), { cls: "cols" }),
     }[tab]();
-    return `<style>${BASE_STYLE}${SCENE_STYLE}${FULL_STYLE}${DIALOG_STYLE}${BANNER_STYLE}${PANEL_STYLE}</style>
+    return `<style>${BASE_STYLE}${SCENE_STYLE}${FULL_STYLE}${DIALOG_STYLE}${BANNER_STYLE}${PANEL_STYLE}${ECOLEDIRECTE_PHONE_CSS}</style>
       <div class="page">${this._bar(s, students, days)}${this._tabBar(tab, s)}<main>${body}</main></div>`;
   }
 }
@@ -324,4 +326,6 @@ export class EcoleDirectePanel extends EcoleDirecteCard {
     return connected?.apply(this, args);
   };
 }
+// `phone_header: tall` in the panel's configuration
+ecoledirectePanelPhoneWatch(EcoleDirectePanel, (panel) => panel._config?.phone_header);
 define("ecoledirecte-panel", EcoleDirectePanel);

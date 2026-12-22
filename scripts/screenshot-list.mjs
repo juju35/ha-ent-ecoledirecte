@@ -25,6 +25,9 @@ export const shots = [
   // The optional sidebar panel (its Today and Grades tabs), within the 1000 px viewport.
   ...both("panel", "ecoledirecte-panel", 960),
   ...both("panel-grades", "ecoledirecte-panel", 960, ALEX, { clicks: ['[data-action="tab"][data-tab="grades"]'] }),
+  // On a phone, with the normal header and the tall one (`phone_header: tall`).
+  ...both("phone", "ecoledirecte-panel", 390, {}, { height: 520 }),
+  ...both("phone-tall", "ecoledirecte-panel", 390, { phone_header: "tall" }, { height: 520 }),
   // The header during each school closure: one picture per season, bunting on a public holiday.
   ...both("mini-card-christmas", "ecoledirecte-mini-card", 380, ALEX, { overrides: closed("Christmas holidays") }),
   ...both("mini-card-winter", "ecoledirecte-mini-card", 380, ALEX, { overrides: closed("Winter holidays") }),
