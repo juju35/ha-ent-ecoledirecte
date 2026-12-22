@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn as the school library: the bookcases and their ladder, a window, and the work table with its lamp and an open book.
+- The homework, the new grade, the message and the finished homework keep their animations on the table; a badge now counts the homework left, and the books are put away with an apple when there is none.
+- During the school holidays a suitcase waits with a decorated fir tree, a snowman, tulips, a parasol, a pumpkin, or bunting and balloons on a public holiday; what is waiting stays shown over it.
+- The picture fades in right of the text, whatever the length of the title and the width of the card; the panel shows it too, on the tall phone header as well.
+
 ## 1.4.0 - 2026-12-22
 
 ### Features
