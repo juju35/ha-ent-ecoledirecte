@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.0 - 2026-12-22
+
+### Features
+- Each tab of the panel has its own illustrated header, drawn from your data by day and by night: the library, one book per lesson of the day, the study desk, the trophy case with a cup per subject, the school gate and the student's card.
+- The title of the Timetable, Homework, Grades and School life tabs is the tab's name, with its result beside it; Today keeps the student's name, class and school.
+- With several students, the choice stays under the title of every tab; with one, the name is written there, or beside the title on a phone.
+- On a phone, the most telling part of the picture stays beside the text, and the tall header (`phone_header: tall`) shows all of it.
+- The picture turns grey when none of the student's sensors can be read.
+
 ## 1.5.0 - 2026-12-22
 
 ### Features

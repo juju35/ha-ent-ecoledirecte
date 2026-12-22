@@ -22,9 +22,12 @@ export const shots = [
   ...both("mini-card-students", "ecoledirecte-mini-card", 380, {}, { clicks: ['[data-action="student"][data-id="ed_sam"]'] }),
   // The mini card expanded by its detail button: the full card, at the full card's width.
   ...both("mini-card-zoom", "ecoledirecte-mini-card", 460, ALEX, { clicks: ['[data-action="zoom"]'] }),
-  // The optional sidebar panel (its Today and Grades tabs), within the 1000 px viewport.
+  // The optional sidebar panel (one header per tab), within the 1000 px viewport.
   ...both("panel", "ecoledirecte-panel", 960),
+  ...both("panel-timetable", "ecoledirecte-panel", 960, {}, { clicks: ['[data-action="tab"][data-tab="timetable"]'] }),
+  ...both("panel-homework", "ecoledirecte-panel", 960, {}, { clicks: ['[data-action="tab"][data-tab="homework"]'] }),
   ...both("panel-grades", "ecoledirecte-panel", 960, ALEX, { clicks: ['[data-action="tab"][data-tab="grades"]'] }),
+  ...both("panel-school-life", "ecoledirecte-panel", 960, {}, { clicks: ['[data-action="tab"][data-tab="school_life"]'] }),
   // On a phone, with the normal header and the tall one (`phone_header: tall`).
   ...both("phone", "ecoledirecte-panel", 390, {}, { height: 520 }),
   ...both("phone-tall", "ecoledirecte-panel", 390, { phone_header: "tall" }, { height: 520 }),
