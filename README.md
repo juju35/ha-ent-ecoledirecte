@@ -355,7 +355,7 @@ The source is split into ES modules under `src/i18n/` (entry `src/i18n/index.js`
 
 1. Bump `version` in `package.json` (and `package-lock.json`, `npm install`)
 2. Add a `## <version>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-ent-ecoledirecte/blob/main/CHANGELOG.md)
-3. Merge with a `feat` or `fix` title: the **Release** workflow builds the card, creates the tag and the GitHub release with the changelog sections since the previous tag as notes, and attaches `ecoledirecte-card.js` and its translation files (other bumps: `gh workflow run release.yml`)
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`): it builds the card, creates the tag and the GitHub release with the changelog sections since the previous tag as notes, and attaches `ecoledirecte-card.js` and its translation files (other bumps: `gh workflow run release.yml`)
 
 ## Translations
 
