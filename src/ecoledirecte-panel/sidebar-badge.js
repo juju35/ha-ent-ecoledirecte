@@ -8,9 +8,6 @@
 export const BADGE_KEY = "ecoledirecte-panel-count";
 export const BADGE_EVERY_MS = 15000;
 
-export const ecoledirectePanelOf = (hass) =>
-  Object.entries(hass?.panels || {}).find(([, p]) => p?.component_name === "custom" && p.config?._panel_custom?.name === "ecoledirecte-panel");
-
 // The homework not done of the panel's students (all the students when its config names none), or 0.
 export const ecoledirecteBadgeCount = (hass, config = {}) => {
   const found = findStudents(hass, config || {});

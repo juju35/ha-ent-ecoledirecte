@@ -1,7 +1,7 @@
 import { schoolNotice } from "./school.js";
 // ── Lessons ──
 // The lessons, homework, grades and messages of the EcoleDirecte sensors as the cards draw them, and the base of the cards.
-import { esc, intlLocale, t, valid } from "./core.js";
+import { esc, intlLocale, t, valid, ecoledirectePanelOf } from "./core.js";
 import { addDays, dayLabel, keyOf, now, timeOf, todayKey } from "./dates.js";
 import { colorOf, fmtNum, parseNum, svgIcon } from "./numbers.js";
 import { findStudents, pickHomework, pickLessons, studentIds, studentName } from "./registries.js";
@@ -169,7 +169,7 @@ export const subjectHue = (name) => {
   return SUBJECT_COLORS[h % SUBJECT_COLORS.length];
 };
 
-export const FOCUS_SELECTOR = "[data-action], [data-entity]";
+export const FOCUS_SELECTOR = "[data-action], [data-entity], .open-panel";
 export const focusKey = (el) => {
   const data = Object.entries({ ...el.dataset });
   return data.length ? `${el.tagName}|${JSON.stringify(data)}` : "";
@@ -260,7 +260,7 @@ export class EcoleDirecteBase extends HTMLElement {
     const { students } = findStudents(h, this._config);
     if (!students) return null;
     const ids = students.flatMap(studentIds);
-    return [h.entities, h.devices, h.language, h.locale, h.themes?.darkMode, this._closure, Math.floor(now() / 60000), ...ids.map((id) => h.states[id])];
+    return [h.entities, h.devices, h.language, h.locale, h.themes?.darkMode, ecoledirectePanelOf(h)?.[0], this._closure, Math.floor(now() / 60000), ...ids.map((id) => h.states[id])];
   }
 
   // A click elsewhere on the page folds the sections back to their defaults and closes the popup.
@@ -748,7 +748,7 @@ export class EcoleDirecteBase extends HTMLElement {
           <div class="trow"><div class="name">${esc(title)}</div>${this._chip(s, days, state)}</div>
           ${this._subHtml(sub)}
         </div>
-        ${this._zoomButton()}
+        ${this._openPanel()}${this._zoomButton()}
       </div>`;
   }
 
@@ -765,8 +765,9 @@ export class EcoleDirecteBase extends HTMLElement {
         : `<div class="status">${esc(text)}</div>`
       : "";
     const zoom = this._zoomButton();
+    const open = this._openPanel();
     return `
-      <div class="banner${isNight(this._hass, this._config) ? " night" : ""}${zoom ? " zoomable" : ""}">
+      <div class="banner${isNight(this._hass, this._config) ? " night" : ""}${zoom || open ? " zoomable" : ""}${zoom && open ? " two" : ""}">
         ${deskSvg(b.scene, isNight(this._hass, this._config), b.stamp, b.count, this._closure?.scene)}
         <div class="htext">
           <div class="type-icon${icon ? ` ${icon}` : ""}">${svgIcon("school")}</div>
@@ -776,12 +777,21 @@ export class EcoleDirecteBase extends HTMLElement {
             ${status}
           </div>
         </div>
-        ${zoom}
+        ${open}${zoom}
       </div>`;
   }
 
   _bannerStyle() {
     return this._config.illustration === false ? "" : BANNER_STYLE;
+  }
+
+  // The header's round button that opens the sidebar panel, wherever `panel_custom` puts it. Nothing without the panel:
+  // Home Assistant leaves out of `hass.panels` the ones the user cannot open.
+  _openPanel() {
+    const path = ecoledirectePanelOf(this._hass)?.[0];
+    if (!path) return "";
+    const label = esc(this._t("open_panel"));
+    return `<a class="open-panel" data-focus="open-panel" href="/${esc(path)}" title="${label}" aria-label="${label}">${svgIcon("open")}</a>`;
   }
 
   _zoomButton() {
