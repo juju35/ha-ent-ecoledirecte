@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/brand/icon.png" alt="EcoleDirecte Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-ent-ecoledirecte">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 <p align="center"><a href="https://www.ecoledirecte.com/"><img src="https://raw.githubusercontent.com/juju35/ha-ent-ecoledirecte/main/images/ecoledirecte.png" alt="EcoleDirecte" height="40"></a></p>
 
 Lovelace cards for Home Assistant showing the school life of your children from **EcoleDirecte**, the school workspace used by most French private schools: today's and the next school day's **timetable** (canceled and changed lessons stand out), **homework** (tick it off from the card, open its documents), latest **grades**, **averages** per subject and per term, **skill-based evaluations** and **school life** (absences and late arrivals justified or not, punishments, encouragements, unread messages and canteen wallet), for one or several students. An optional **sidebar panel** shows the same on a full page.
