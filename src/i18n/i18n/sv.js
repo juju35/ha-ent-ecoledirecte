@@ -59,6 +59,7 @@ export default {
   show_title: "Visa titeln",
   show_subtitle: "Visa undertiteln",
   show_picture: "Visa bilden",
+  animations: "Animationer",
   illustration: "Illustrerad rubrik",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatiskt: natt med ett mörkt tema, dag med ett ljust tema",
